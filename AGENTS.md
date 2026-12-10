@@ -26,7 +26,7 @@ Keep `ignore-scripts=true` in `.npmrc`. If a dependency ever needs install scrip
 
 Workflows that run `npm ci` install Aikido Safe Chain first. The release and test workflows set `SAFE_CHAIN_MINIMUM_PACKAGE_AGE_HOURS: 96` to block packages published within the last four days; keep that value. The Safe Chain job in `dependency-scan.yml` deliberately skips the age check, because it only scans the tree and runs none of it.
 
-When adding or updating a dependency, avoid versions published less than 96 hours ago, read the changelog, and run `osv-scanner --lockfile package-lock.json` and `npm test`. Fix vulnerable transitive dependencies by raising the floor in `overrides` in `package.json`.
+When adding or updating a dependency, read the changelog, and run `osv-scanner --lockfile package-lock.json` and `npm test`. Fix vulnerable transitive dependencies by raising the floor in `overrides` in `package.json`.
 
 Report vulnerabilities in this project through GitHub Security Advisories, not public issues.
 
