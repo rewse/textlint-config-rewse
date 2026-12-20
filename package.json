@@ -1,14 +1,14 @@
 {
   "name": "textlint-config-rewse",
-  "version": "2.0.0",
+  "version": "0.0.0",
   "description": "rewse's shareable textlint config for Japanese technical documents with comprehensive rules",
   "main": "index.js",
   "type": "commonjs",
   "scripts": {
     "test": "cd test && textlint test.md",
-    "release:patch": "npm version patch && git push && git push --tags",
-    "release:minor": "npm version minor && git push && git push --tags",
-    "release:major": "npm version major && git push && git push --tags"
+    "release:patch": "scripts/bump_version.sh patch --push",
+    "release:minor": "scripts/bump_version.sh minor --push",
+    "release:major": "scripts/bump_version.sh major --push"
   },
   "keywords": [
     "textlint",

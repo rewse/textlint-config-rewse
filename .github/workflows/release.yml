@@ -28,6 +28,12 @@ jobs:
           registry-url: 'https://registry.npmjs.org'
           package-manager-cache: false
 
+      # Rejects a malformed tag before the release job creates anything.
+      - name: Check the tag
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: scripts/set_version.sh "$TAG_NAME"
+
       - name: Setup Aikido Safe Chain
         uses: rewse/actions/setup-safe-chain@v2.3.2
 
@@ -91,6 +97,13 @@ jobs:
           node-version: '24'
           registry-url: 'https://registry.npmjs.org'
           package-manager-cache: false
+
+      # The repository keeps a placeholder version, so the package carries
+      # the tag's version only after this step. npm version installs nothing.
+      - name: Set the version from the tag
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: scripts/set_version.sh "$TAG_NAME"
 
       - name: Publish to npm via Trusted Publishing
         run: npm publish --provenance --access public
